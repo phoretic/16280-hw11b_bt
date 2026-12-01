@@ -140,16 +140,16 @@ class BehaviorTreeNode(Node):
         # ================  TBD ================
         
         # -------- SystemDone  --------
-        sys_cond = ...
-        idle_act = ...
-        sys_seq = ...
-        sys_seq.add_children([..., ...])
+        sys_cond = SystemDoneCondition("System Done?", self)
+        idle_act = IdleAction("Idle", self)
+        sys_seq = py_trees.composite.Sequence("SystemDone", False)
+        sys_seq.add_children([sys_cond, idle_act])
 
         # -------- UTurn  --------
-        uturn_cond = ...
-        uturn_act  = ...
-        uturn_seq  = ...
-        uturn_seq.add_children([..., ...])
+        uturn_cond = UTurnCondition("UTurn Needed?", self)
+        uturn_act  = UTurnAction("UTurn", self)
+        uturn_seq  = py_trees.composite.Sequence("UTurn", False)
+        uturn_seq.add_children([uturn_cond, uturn_act])
 
         # -------- Behavior  (UTurn vs Track) --------
         track_act = ...
