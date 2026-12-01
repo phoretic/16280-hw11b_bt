@@ -8,6 +8,8 @@ import py_trees
 import py_trees.common
 import py_trees.behaviour
 import py_trees.trees
+import py_trees.composites
+import py_trees.display
 
 
 # ============================================================
@@ -142,23 +144,23 @@ class BehaviorTreeNode(Node):
         # -------- SystemDone  --------
         sys_cond = SystemDoneCondition("System Done?", self)
         idle_act = IdleAction("Idle", self)
-        sys_seq = py_trees.composite.Sequence("SystemDone", False)
+        sys_seq = py_trees.composites.Sequence("SystemDone", False)
         sys_seq.add_children([sys_cond, idle_act])
 
         # -------- UTurn  --------
         uturn_cond = UTurnCondition("UTurn Needed?", self)
         uturn_act  = UTurnAction("UTurn", self)
-        uturn_seq  = py_trees.composite.Sequence("UTurn", False)
+        uturn_seq  = py_trees.composites.Sequence("UTurn", False)
         uturn_seq.add_children([uturn_cond, uturn_act])
 
         # -------- Behavior  (UTurn vs Track) --------
-        track_act = ...
-        behavior_selector = ...
-        behavior_selector.add_children([..., ...])
+        track_act = TrackAction("Track", self)
+        behavior_selector = py_trees.composites.Selector("UTurn vs Track", False)
+        behavior_selector.add_children([uturn_seq, track_act])
 
         # -------- Top (SystemDone vs Behavior) --------
-        root = ...
-        root.add_children([..., ...])
+        root = py_trees.composites.Selector("Root", False)
+        root.add_children([sys_seq, behavior_selector])
 
         #================ TBD END ================
         py_trees.display.render_dot_tree(root, name="bt_tree", target_directory=".")
