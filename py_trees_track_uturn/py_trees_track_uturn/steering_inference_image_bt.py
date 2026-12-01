@@ -1,3 +1,5 @@
+# NOTE: THIS WAS ORIGINALLY IN THE OUTERMOST DIRECTORY LEVEL
+
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node

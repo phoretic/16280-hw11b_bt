@@ -25,7 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
          'bt_node = py_trees_track_uturn.bt_node:main',
-         'bt_dummynode = py_trees_track_uturn.bt_dummy_node:main',
+         'bt_dummynode = py_trees_track_uturn.bt_dummy_node:main'
         ],
     },
 )
