@@ -122,7 +122,9 @@ class BehaviorTreeNode(Node):
         self.current_mode = mode
         # ================ TBD ================
         # complete the publisher node that publishes String type message for the 'mode' variable
-        ...
+        msg = String()
+        msg.data = mode
+        self.mode_pub.publish(msg)
         #================ TBD end ================
         self.get_logger().info(f"[BT] behavior_mode = {mode}")
 
