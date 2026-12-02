@@ -191,27 +191,27 @@ class SteeringNode(Node):
 
         # idle = stop
         if mode == "idle":
-            twist.linear.x = ...
-            twist.angular.z = ...
+            twist.linear.x = 0.0
+            twist.angular.z = 0.0
 
 
-        if mode == "track":
-            twist.linear.x = ...
-            twist.angular.z = ...
+        elif mode == "track":
+            twist.linear.x = self.linear_vel
+            twist.angular.z = self.latest_omega
 
         elif mode == "uturn":
             
-            ang_vel = ... # get the value from the node parameter under the name 'uturn_angular_vel'
-            twist.linear.x = ...
-            twist.angular.z = ...
+            ang_vel = float(self.get_parameter("uturn_angular_vel").get_parameter_value().double_value) # get the value from the node parameter under the name 'uturn_angular_vel'
+            twist.linear.x = 0.0
+            twist.angular.z = ang_vel
 
         else:
 
-            twist.linear.x = ...
-            twist.angular.z = ...
+            twist.linear.x = 0.0
+            twist.angular.z = 0.0
 
 
-        self.pub.publish(...)
+        self.pub.publish(twist)
 
 
 def main():
