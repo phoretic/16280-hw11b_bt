@@ -68,8 +68,8 @@ class SteeringNode(Node):
         )
         self.bridge = CvBridge()
         # ================== TBD ============================
-        self.sub = ... # create a subscriber that subscribes to /image/compressed topic
-        self.pub = ... # create a publisher that publishes to /cmd_vel topic
+        self.sub = self.create_subscription(CompressedImage, '/image_raw/compressed', self.image_callback, qos) # create a subscriber that subscribes to /image/compressed topic
+        self.pub = self.create_publisher(Twist, '/cmd_vel', qos) # create a publisher that publishes to /cmd_vel topic
         # ================== TBD END ============================
 
         # ---- Behavior mode from BT (track / uturn / idle) ----
@@ -146,13 +146,15 @@ class SteeringNode(Node):
 
             np_arr = np.frombuffer(msg.data, np.uint8)
             # ================== TBD ============================
-            cv_image = ... # Decode the incoming compressed image into a CV2 image
+            cv_image = cv2.imdecode(np_arr, cv2.IMREAD_COLOR) # Decode the incoming compressed image into a CV2 image
             if cv_image is None:
                 continue
+            rgb_img = cv2.cvtColor(cv_image, cv2.COLOR_BGR2RGB)
 
             # Preprocess
-            img_tensor = ... # Preprocess the image into a PyTorch tensor
-            )
+            img_tensor = self.tf(rgb_img) # Preprocess the image into a PyTorch tensor
+            img_tensor = img_tensor.unsqueeze(0).to(self.device)
+
             # ================== TBD END ============================
 
             # Inference
@@ -185,7 +187,7 @@ class SteeringNode(Node):
         """
         mode = getattr(self, "mode", "track")
 
-        twist = ... # Create a new Twist message
+        twist = Twist() # Create a new Twist message
 
         # idle = stop
         if mode == "idle":
