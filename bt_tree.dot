@@ -1,0 +1,23 @@
+digraph pastafarianism {
+ordering=out;
+graph [fontname="times-roman"];
+node [fontname="times-roman"];
+edge [fontname="times-roman"];
+Root [fillcolor=cyan, fontcolor=black, fontsize=9, label=Root, shape=octagon, style=filled];
+SystemDone [fillcolor=orange, fontcolor=black, fontsize=9, label=SystemDone, shape=box, style=filled];
+Root -> SystemDone;
+"System Done?" [fillcolor=gray, fontcolor=black, fontsize=9, label="System Done?", shape=ellipse, style=filled];
+SystemDone -> "System Done?";
+Idle [fillcolor=gray, fontcolor=black, fontsize=9, label=Idle, shape=ellipse, style=filled];
+SystemDone -> Idle;
+"UTurn vs Track" [fillcolor=cyan, fontcolor=black, fontsize=9, label="UTurn vs Track", shape=octagon, style=filled];
+Root -> "UTurn vs Track";
+UTurn [fillcolor=orange, fontcolor=black, fontsize=9, label=UTurn, shape=box, style=filled];
+"UTurn vs Track" -> UTurn;
+"UTurn Needed?" [fillcolor=gray, fontcolor=black, fontsize=9, label="UTurn Needed?", shape=ellipse, style=filled];
+UTurn -> "UTurn Needed?";
+"UTurn*" [fillcolor=gray, fontcolor=black, fontsize=9, label="UTurn*", shape=ellipse, style=filled];
+UTurn -> "UTurn*";
+Track [fillcolor=gray, fontcolor=black, fontsize=9, label=Track, shape=ellipse, style=filled];
+"UTurn vs Track" -> Track;
+}

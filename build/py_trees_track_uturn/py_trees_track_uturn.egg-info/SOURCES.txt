@@ -12,6 +12,7 @@ py_trees_track_uturn/__init__.py
 py_trees_track_uturn/bt_dummy.py
 py_trees_track_uturn/bt_dummy_node.py
 py_trees_track_uturn/bt_node.py
+py_trees_track_uturn/steering_inference_image_bt.py
 resource/py_trees_track_uturn
 test/test_copyright.py
 test/test_flake8.py

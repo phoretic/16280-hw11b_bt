@@ -1,0 +1,47 @@
+[0.784s] Invoking command in '/home/maggi/16280-hw11b_bt/py_trees_track_uturn': PS1=\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/py_trees_track_uturn build --build-base /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build install --record /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/install.log --install-scripts $base/lib/py_trees_track_uturn --single-version-externally-managed install_data
+[1.077s] running egg_info
+[1.078s] creating ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info
+[1.097s] writing ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/PKG-INFO
+[1.098s] writing dependency_links to ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/dependency_links.txt
+[1.099s] writing entry points to ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/entry_points.txt
+[1.099s] writing requirements to ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/requires.txt
+[1.099s] writing top-level names to ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/top_level.txt
+[1.099s] writing manifest file '../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/SOURCES.txt'
+[1.145s] reading manifest file '../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/SOURCES.txt'
+[1.146s] writing manifest file '../build/py_trees_track_uturn/py_trees_track_uturn.egg-info/SOURCES.txt'
+[1.146s] running build
+[1.146s] running build_py
+[1.146s] creating /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build
+[1.147s] creating /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib
+[1.150s] creating /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn
+[1.150s] copying py_trees_track_uturn/bt_node.py -> /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn
+[1.150s] copying py_trees_track_uturn/steering_inference_image_bt.py -> /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn
+[1.150s] copying py_trees_track_uturn/__init__.py -> /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn
+[1.150s] copying py_trees_track_uturn/bt_dummy.py -> /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn
+[1.150s] copying py_trees_track_uturn/bt_dummy_node.py -> /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn
+[1.151s] running install
+[1.153s] running install_lib
+[1.174s] creating /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn
+[1.174s] copying /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn/bt_node.py -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn
+[1.174s] copying /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn/steering_inference_image_bt.py -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn
+[1.175s] copying /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn/__init__.py -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn
+[1.175s] copying /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn/bt_dummy.py -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn
+[1.175s] copying /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build/lib/py_trees_track_uturn/bt_dummy_node.py -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn
+[1.176s] byte-compiling /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn/bt_node.py to bt_node.cpython-312.pyc
+[1.178s] byte-compiling /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn/steering_inference_image_bt.py to steering_inference_image_bt.cpython-312.pyc
+[1.180s] byte-compiling /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn/__init__.py to __init__.cpython-312.pyc
+[1.180s] byte-compiling /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn/bt_dummy.py to bt_dummy.cpython-312.pyc
+[1.181s] byte-compiling /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn/bt_dummy_node.py to bt_dummy_node.cpython-312.pyc
+[1.182s] running install_data
+[1.183s] creating /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/share/ament_index
+[1.183s] creating /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/share/ament_index/resource_index
+[1.184s] creating /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/share/ament_index/resource_index/packages
+[1.184s] copying resource/py_trees_track_uturn -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/share/ament_index/resource_index/packages
+[1.185s] copying package.xml -> /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/share/py_trees_track_uturn
+[1.185s] running install_egg_info
+[1.215s] Copying ../build/py_trees_track_uturn/py_trees_track_uturn.egg-info to /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages/py_trees_track_uturn-0.0.0-py3.12.egg-info
+[1.217s] running install_scripts
+[1.395s] Installing bt_dummynode script to /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/py_trees_track_uturn
+[1.396s] Installing bt_node script to /home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/py_trees_track_uturn
+[1.396s] writing list of installed files to '/home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/install.log'
+[1.434s] Invoked command in '/home/maggi/16280-hw11b_bt/py_trees_track_uturn' returned '0': PS1=\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ PYTHONPATH=/home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/maggi/16280-hw11b_bt/install/py_trees_track_uturn/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../build/py_trees_track_uturn build --build-base /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/build install --record /home/maggi/16280-hw11b_bt/build/py_trees_track_uturn/install.log --install-scripts $base/lib/py_trees_track_uturn --single-version-externally-managed install_data

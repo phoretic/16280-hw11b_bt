@@ -75,7 +75,7 @@ class FollowPath(py_trees.behaviour.Behaviour):
     def update(self):
         print("[FollowPath] Navigating...")
         return py_trees.common.Status.SUCCESS
-
+   
 
 class GoToDock(py_trees.behaviour.Behaviour):
     # Action: docking/charging behavior

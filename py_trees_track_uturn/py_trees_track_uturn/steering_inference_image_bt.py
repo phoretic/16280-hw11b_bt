@@ -3,7 +3,7 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from sensor_msgs.msg import CompressedImage
 from cv_bridge import CvBridge
 import cv2
@@ -13,7 +13,7 @@ import numpy as np
 import threading, queue
 from rclpy.qos import QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy, QoSDurabilityPolicy
 from PIL import Image
-from steering_inference.model import ImageOnlySteerNet
+from self_driving.model import ImageOnlySteerNet
 import time
 from std_msgs.msg import String
 from rclpy.executors import MultiThreadedExecutor
@@ -32,7 +32,7 @@ class SteeringNode(Node):
         self.declare_parameter("device", "cpu")
         self.declare_parameter("model_path", "model.pt")
         self.declare_parameter("linear_vel", 0.01)
-        self.declare_parameter("rate_hz", 5.0)
+        self.declare_parameter("rate_hz", 33.0)
         self.declare_parameter("flip_sign", False)
         self.declare_parameter("uturn_angular_vel", 0.1) # default angular velocity for in-place turning in uturn mode
 
@@ -56,6 +56,8 @@ class SteeringNode(Node):
         self.model = ImageOnlySteerNet(out_len=1, pretrained=False).to(self.device)
         state_dict = ckpt["model_state"] if "model_state" in ckpt else ckpt
         self.model.load_state_dict(state_dict, strict=False)
+        missing, unexpected = self.model.load_state_dict(state_dict, strict=False)
+        self.get_logger().info(f"missing keys={missing} unexpected keys={unexpected}")
         self.model.eval()
         self.get_logger().info("Model loaded and ready for inference.")
 
@@ -69,7 +71,7 @@ class SteeringNode(Node):
         self.bridge = CvBridge()
         # ================== TBD ============================
         self.sub = self.create_subscription(CompressedImage, '/image_raw/compressed', self.image_callback, qos) # create a subscriber that subscribes to /image/compressed topic
-        self.pub = self.create_publisher(Twist, '/cmd_vel', qos) # create a publisher that publishes to /cmd_vel topic
+        self.pub = self.create_publisher(TwistStamped, '/cmd_vel', 10) # create a publisher that publishes to /cmd_vel topic
         # ================== TBD END ============================
 
         # ---- Behavior mode from BT (track / uturn / idle) ----
@@ -90,8 +92,8 @@ class SteeringNode(Node):
             [
                 T.ToPILImage(),
                 T.Lambda(lambda im: im.crop((0, int(im.height * 0.20), im.width, im.height))),
-                T.Resize(256),
-                T.CenterCrop(224),
+                T.Resize(224),
+                # T.CenterCrop(224),
                 T.ToTensor(),
                 T.Normalize(mean=[0.485, 0.456, 0.406],
 			    std=[0.229, 0.224, 0.225]),
@@ -187,28 +189,29 @@ class SteeringNode(Node):
         """
         mode = getattr(self, "mode", "track")
 
-        twist = Twist() # Create a new Twist message
+        twist = TwistStamped() # Create a new Twist message
+        twist.header.stamp = self.get_clock().now().to_msg()
 
         # idle = stop
         if mode == "idle":
-            twist.linear.x = 0.0
-            twist.angular.z = 0.0
+            twist.twist.linear.x = 0.0
+            twist.twist.angular.z = 0.0
 
 
         elif mode == "track":
-            twist.linear.x = self.linear_vel
-            twist.angular.z = self.latest_omega
+            twist.twist.linear.x = self.linear_vel
+            twist.twist.angular.z = self.latest_omega
 
         elif mode == "uturn":
             
             ang_vel = float(self.get_parameter("uturn_angular_vel").get_parameter_value().double_value) # get the value from the node parameter under the name 'uturn_angular_vel'
-            twist.linear.x = 0.0
-            twist.angular.z = ang_vel
+            twist.twist.linear.x = 0.0
+            twist.twist.angular.z = ang_vel
 
         else:
 
-            twist.linear.x = 0.0
-            twist.angular.z = 0.0
+            twist.twist.linear.x = 0.0
+            twist.twist.angular.z = 0.0
 
 
         self.pub.publish(twist)
